@@ -1,0 +1,14 @@
+DATASET DAN PREPROCESSING
+
+Isi paket:
+- data.csv: dataset utama (13.169 baris, 13 kolom)
+- abusive.csv: daftar kata abusive
+- new_kamusalay.csv: kamus normalisasi kata tidak baku
+- README.md: keterangan dataset, label, dan lisensi
+- citation.bib: referensi publikasi dataset
+
+Catatan:
+Paket ini berisi file dataset asli yang diunggah. Notebook preprocessing
+(.ipynb) dan dokumentasi langkah preprocessing belum disertakan karena
+belum ada dalam ZIP yang diunggah. Anggota yang bertanggung jawab dapat
+menambahkan notebook dan dokumentasi hasil preprocessing setelah dibuat.
