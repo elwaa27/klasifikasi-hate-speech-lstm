@@ -1,0 +1,8 @@
+precision    recall  f1-score   support
+
+Bukan HS Group     0.9618    0.7747    0.8581      1105
+      HS Group     0.3956    0.8274    0.5353       197
+
+      accuracy                         0.7826      1302
+     macro avg     0.6787    0.8010    0.6967      1302
+  weighted avg     0.8761    0.7826    0.8093      1302
