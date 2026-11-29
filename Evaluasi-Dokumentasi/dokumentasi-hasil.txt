@@ -1,0 +1,34 @@
+# Dokumentasi Evaluasi Model Klasifikasi Hate Speech (LSTM)
+
+## 1. Ringkasan Pengujian
+Evaluasi dilakukan terhadap **1.302 data pengujian (*testing set*)** menggunakan model LSTM teroptimasi untuk mengklasifikasikan teks tweet ke dalam dua kelas target pada label `HS_Group`:
+- **0 (`Bukan HS Group`)**: Bukan ujaran kebencian terhadap kelompok rentan (1.105 data).
+- **1 (`HS Group`)**: Ujaran kebencian terhadap kelompok rentan (197 data).
+
+---
+
+## 2. Hasil Metrik Evaluasi (*Classification Report*)
+
+| Kelas | Precision | Recall | F1-Score | Support |
+| :--- | :---: | :---: | :---: | :---: |
+| **Bukan HS Group (0)** | 0.9618 | 0.7747 | 0.8581 | 1.105 |
+| **HS Group (1)** | 0.3956 | 0.8274 | 0.5353 | 197 |
+| **Accuracy** | | | **0.7826** | **1.302** |
+| **Macro Avg** | 0.6787 | 0.8010 | 0.6967 | 1.302 |
+| **Weighted Avg** | 0.8761 | 0.7826 | 0.8093 | 1.302 |
+
+---
+
+## 3. Analisis Confusion Matrix
+Berdasarkan visualisasi `confusion_matrix.png`, rincian prediksi model adalah sebagai berikut:
+- **True Negative (TN) = 856**: Data aktual *Bukan HS Group* yang berhasil diprediksi benar sebagai *Bukan HS Group*.
+- **False Positive (FP) = 249**: Data aktual *Bukan HS Group* yang salah diprediksi sebagai *HS Group*.
+- **False Negative (FN) = 34**: Data aktual *HS Group* yang salah diprediksi sebagai *Bukan HS Group*.
+- **True Positive (TP) = 163**: Data aktual *HS Group* yang berhasil diprediksi benar sebagai *HS Group*.
+
+---
+
+## 4. Kesimpulan Performa Model
+1. **Akurasi Keseluruhan**: Model mencapai tingkat akurasi sebesar **78,26%** pada data pengujian.
+2. **Deteksi Ujaran Kebencian (*Recall* Tinggi)**: Pada kelas target `HS Group`, model memperoleh nilai *recall* sebesar **0,8274 (82,74%)**, menunjukkan kemampuan yang baik dalam menangkap mayoritas kasus ujaran kebencian yang sebenarnya (hanya 34 kasus yang terlewat).
+3. **Catatan Ketidakseimbangan Data (*Imbalanced Dataset*)**: Nilai *precision* pada kelas `HS Group` berada di angka **0,3956** akibat adanya 249 prediksi *false positive*, yang dipengaruhi oleh proporsi dataset yang tidak seimbang antara kelas mayoritas (1.105 data) dan kelas minoritas (197 data).
